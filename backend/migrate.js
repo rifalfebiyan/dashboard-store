@@ -1,13 +1,22 @@
+require('dotenv').config();
 const mysql = require('mysql2/promise');
 
 async function migrate() {
   try {
-    const db = await mysql.createConnection({
-      socketPath: '/Applications/XAMPP/xamppfiles/var/mysql/mysql.sock',
-      user: 'root',
-      password: '',
-      database: 'store_db'
-    });
+    const dbConfig = {
+      user: process.env.DB_USER || 'root',
+      password: process.env.DB_PASSWORD || '',
+      database: process.env.DB_DATABASE || 'store_db'
+    };
+
+    if (process.env.DB_SOCKET_PATH) {
+      dbConfig.socketPath = process.env.DB_SOCKET_PATH;
+    } else {
+      dbConfig.host = process.env.DB_HOST || 'localhost';
+      dbConfig.port = process.env.DB_PORT || 3306;
+    }
+
+    const db = await mysql.createConnection(dbConfig);
 
     console.log('Connected. Running migrations...');
 

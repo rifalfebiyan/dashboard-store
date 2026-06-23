@@ -4,55 +4,32 @@ Aplikasi dashboard manajemen toko dan kasir (Point of Sale) sederhana dengan kat
 
 ## Fitur Utama
 
-* **POS / Kasir:** Halaman input belanja dengan pencarian produk, filter kategori, kalkulator pembayaran (Cash, QRIS, Card), kembalian uang, dan cetak struk belanja digital.
-* **Grafik Pendapatan:** Grafik visualisasi omset harian menggunakan chart area recharts dengan opsi filter hari menggunakan dropdown browser bawaan.
-* **Manajemen Produk & Kategori:** Halaman untuk menambahkan, mengedit, dan menghapus produk serta kategori produk.
-* **Manajemen Stok:** Pemantauan status inventori (stok aman, menipis, kosong), form tambah stok (restok), dan penyesuaian stok langsung (edit stok secara absolut).
-* **Riwayat Transaksi:** Riwayat belanja di kasir yang otomatis terkelompok berdasarkan ID Transaksi. Transaksi yang dibatalkan akan mengembalikan stok produk yang dibeli.
+* **POS / Kasir:** Halaman input belanja dengan pencarian produk, filter kategori, pilihan pembayaran (Cash, QRIS, Card), kembalian, dan cetak struk.
+* **Grafik Pendapatan:** Grafik omset harian dengan filter hari bawaan browser.
+* **Manajemen Produk & Kategori:** Fitur tambah, edit, dan hapus produk serta kategori.
+* **Manajemen Stok:** Monitor status inventori, form tambah stok (restok), dan edit level stok (absolut).
+* **Riwayat Transaksi:** Riwayat transaksi dikelompokkan per ID Transaksi. Tombol batalkan transaksi akan otomatis mengembalikan stok produk terkait.
 
 ## Tech Stack
 
 * **Frontend:** Next.js (React, TypeScript, Tailwind CSS, Recharts)
-* **Backend:** Node.js (Express.js, mysql2)
+* **Backend:** Node.js (Express.js, mysql2, dotenv)
 * **Database:** MySQL / MariaDB (XAMPP)
 
-## Instalasi dan Konfigurasi
+## Cara Setup
 
-### 1. Database Setup
-1. Pastikan server MySQL di **XAMPP Control Panel** sudah aktif.
-2. Buat database baru bernama `store_dashboard` (melalui phpMyAdmin di `http://localhost/phpmyadmin` atau CLI):
-   ```sql
-   CREATE DATABASE store_dashboard;
-   ```
+1. **Konfigurasi Database**
+   * Pastikan server MySQL di XAMPP sudah aktif.
+   * Buat database baru bernama `store_db` (bisa diatur lewat phpMyAdmin).
+   
+2. **Setup Backend**
+   * Salin file `.env.example` di folder `backend` menjadi `.env` dan sesuaikan konfigurasinya (user, password, nama database, dan socket path MySQL jika diperlukan).
+   * Jalankan install dependencies di folder `backend`.
+   * Jalankan migrasi tabel database dengan perintah `node migrate.js`.
+   * Jalankan seeding data awal produk & transaksi dummy dengan perintah `node seed.js`.
+   * Jalankan server API dengan perintah `node app.js` (berjalan di port 4000).
 
-### 2. Backend Setup
-1. Masuk ke folder backend dan pasang dependensi:
-   ```bash
-   cd backend
-   npm install
-   ```
-2. Jalankan skrip migrasi untuk membuat tabel database:
-   ```bash
-   node migrate.js
-   ```
-3. Lakukan seeding data awal (produk interior & kategori dummy):
-   ```bash
-   node seed.js
-   ```
-4. Jalankan server backend (berjalan di port `4000`):
-   ```bash
-   node app.js
-   ```
-
-### 3. Frontend Setup
-1. Buka tab terminal baru, masuk ke folder frontend, dan pasang dependensi:
-   ```bash
-   cd frontend
-   npm install
-   ```
-2. Jalankan server development frontend (berjalan di port `3000`):
-   ```bash
-   npm run dev
-   ```
-
-Aplikasi dapat diakses langsung melalui browser di alamat `http://localhost:3000`.
+3. **Setup Frontend**
+   * Jalankan install dependencies di folder `frontend`.
+   * Jalankan aplikasi dev server dengan perintah `npm run dev` (berjalan di port 3000).
+   * Buka browser di alamat `http://localhost:3000`.

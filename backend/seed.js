@@ -1,25 +1,31 @@
+require('dotenv').config();
 const mysql = require('mysql2/promise');
 
 async function seed() {
   try {
-    // Connect without database to create it if it doesn't exist
-    const connection = await mysql.createConnection({
-      socketPath: '/Applications/XAMPP/xamppfiles/var/mysql/mysql.sock',
-      user: 'root',
-      password: ''
-    });
+    const rootConfig = {
+      user: process.env.DB_USER || 'root',
+      password: process.env.DB_PASSWORD || ''
+    };
 
-    await connection.query('CREATE DATABASE IF NOT EXISTS store_db');
-    console.log('Database store_db ensured.');
+    if (process.env.DB_SOCKET_PATH) {
+      rootConfig.socketPath = process.env.DB_SOCKET_PATH;
+    } else {
+      rootConfig.host = process.env.DB_HOST || 'localhost';
+      rootConfig.port = process.env.DB_PORT || 3306;
+    }
+
+    // Connect without database to create it if it doesn't exist
+    const connection = await mysql.createConnection(rootConfig);
+
+    const dbName = process.env.DB_DATABASE || 'store_db';
+    await connection.query(`CREATE DATABASE IF NOT EXISTS ${dbName}`);
+    console.log(`Database ${dbName} ensured.`);
     await connection.end();
 
     // Reconnect with database selected
-    const db = await mysql.createConnection({
-      socketPath: '/Applications/XAMPP/xamppfiles/var/mysql/mysql.sock',
-      user: 'root',
-      password: '',
-      database: 'store_db'
-    });
+    const dbConfig = { ...rootConfig, database: dbName };
+    const db = await mysql.createConnection(dbConfig);
 
     console.log('Connected to store_db. Cleaning up old tables...');
 

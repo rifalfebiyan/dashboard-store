@@ -1,23 +1,32 @@
+require('dotenv').config();
 const express = require('express');
 const mysql = require('mysql2/promise');
 const cors = require('cors');
 
 const app = express();
-const port = 4000;
+const port = process.env.PORT || 4000;
 
 app.use(cors());
 app.use(express.json());
 
 // Setup DB connection pool
-const pool = mysql.createPool({
-  socketPath: '/Applications/XAMPP/xamppfiles/var/mysql/mysql.sock',
-  user: 'root',
-  password: '',
-  database: 'store_db',
+const dbConfig = {
+  user: process.env.DB_USER || 'root',
+  password: process.env.DB_PASSWORD || '',
+  database: process.env.DB_DATABASE || 'store_db',
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0
-});
+};
+
+if (process.env.DB_SOCKET_PATH) {
+  dbConfig.socketPath = process.env.DB_SOCKET_PATH;
+} else {
+  dbConfig.host = process.env.DB_HOST || 'localhost';
+  dbConfig.port = process.env.DB_PORT || 3306;
+}
+
+const pool = mysql.createPool(dbConfig);
 
 app.get('/api/dashboard', async (req, res) => {
   try {
