@@ -8,6 +8,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { Plus, Warehouse, Package, TrendingUp, AlertTriangle, Edit } from "lucide-react";
+import { API_URL } from "@/lib/utils";
 
 type Product = {
   id: number;
@@ -37,7 +38,7 @@ export function ManageStocks() {
 
   const fetchData = async () => {
     try {
-      const res = await fetch("http://localhost:4000/api/dashboard");
+      const res = await fetch(`${API_URL}/api/dashboard`);
       const data = await res.json();
       setProducts(data.products || []);
     } catch (error) {
@@ -63,7 +64,7 @@ export function ManageStocks() {
     }
 
     try {
-      const res = await fetch("http://localhost:4000/api/stocks/add", {
+      const res = await fetch(`${API_URL}/api/stocks/add`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ product_id: selectedProduct, quantity }),
@@ -100,7 +101,7 @@ export function ManageStocks() {
 
     setIsSubmittingEdit(true);
     try {
-      const res = await fetch(`http://localhost:4000/api/stocks/${editingProduct.id}`, {
+      const res = await fetch(`${API_URL}/api/stocks/${editingProduct.id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ quantity: qty }),

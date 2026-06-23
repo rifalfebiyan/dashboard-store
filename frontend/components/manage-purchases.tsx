@@ -31,6 +31,7 @@ import {
   QrCode,
   Coins
 } from "lucide-react";
+import { API_URL } from "@/lib/utils";
 
 type Product = {
   id: number;
@@ -140,7 +141,7 @@ export function ManagePurchases() {
 
   const fetchData = async () => {
     try {
-      const res = await fetch("http://localhost:4000/api/dashboard");
+      const res = await fetch(`${API_URL}/api/dashboard`);
       const data = await res.json();
       setProducts(data.products || []);
       setPurchases(data.purchases || []);
@@ -239,7 +240,7 @@ export function ManagePurchases() {
 
     setIsSubmitting(true);
     try {
-      const res = await fetch("http://localhost:4000/api/purchases/bulk", {
+      const res = await fetch(`${API_URL}/api/purchases/bulk`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -294,7 +295,7 @@ export function ManagePurchases() {
     if (!confirm(`Are you sure you want to cancel transaction ${transactionId}? All products stock will be restored.`)) return;
 
     try {
-      const res = await fetch(`http://localhost:4000/api/purchases/cancel-transaction/${transactionId}`, {
+      const res = await fetch(`${API_URL}/api/purchases/cancel-transaction/${transactionId}`, {
         method: "POST",
       });
       if (res.ok) {

@@ -1,35 +1,68 @@
 # Dashboard Store & POS
 
-Aplikasi dashboard manajemen toko dan kasir (Point of Sale) sederhana dengan katalog produk ala toko furniture/interior.
-
-## Fitur Utama
-
-* **POS / Kasir:** Halaman input belanja dengan pencarian produk, filter kategori, pilihan pembayaran (Cash, QRIS, Card), kembalian, dan cetak struk.
-* **Grafik Pendapatan:** Grafik omset harian dengan filter hari bawaan browser.
-* **Manajemen Produk & Kategori:** Fitur tambah, edit, dan hapus produk serta kategori.
-* **Manajemen Stok:** Monitor status inventori, form tambah stok (restok), dan edit level stok (absolut).
-* **Riwayat Transaksi:** Riwayat transaksi dikelompokkan per ID Transaksi. Tombol batalkan transaksi akan otomatis mengembalikan stok produk terkait.
+Aplikasi manajemen toko dan terminal kasir (Point of Sale) dengan katalog produk interior/furniture.
 
 ## Tech Stack
 
-* **Frontend:** Next.js (React, TypeScript, Tailwind CSS, Recharts)
-* **Backend:** Node.js (Express.js, mysql2, dotenv)
-* **Database:** MySQL / MariaDB (XAMPP)
+* **Frontend:** Next.js (TypeScript, Tailwind CSS, Recharts)
+* **Backend:** Node.js (Express, mysql2, dotenv)
+* **Database:** MySQL (XAMPP)
 
-## Cara Setup
+---
 
-1. **Konfigurasi Database**
-   * Pastikan server MySQL di XAMPP sudah aktif.
-   * Buat database baru bernama `store_db` (bisa diatur lewat phpMyAdmin).
-   
-2. **Setup Backend**
-   * Salin file `.env.example` di folder `backend` menjadi `.env` dan sesuaikan konfigurasinya (user, password, nama database, dan socket path MySQL jika diperlukan).
-   * Jalankan install dependencies di folder `backend`.
-   * Jalankan migrasi tabel database dengan perintah `node migrate.js`.
-   * Jalankan seeding data awal produk & transaksi dummy dengan perintah `node seed.js`.
-   * Jalankan server API dengan perintah `node app.js` (berjalan di port 4000).
+## Panduan Instalasi & Setup
 
-3. **Setup Frontend**
-   * Jalankan install dependencies di folder `frontend`.
-   * Jalankan aplikasi dev server dengan perintah `npm run dev` (berjalan di port 3000).
-   * Buka browser di alamat `http://localhost:3000`.
+### 1. Database Setup
+1. Aktifkan **MySQL** di XAMPP Control Panel.
+2. Buat database baru bernama `store_db` via phpMyAdmin (`http://localhost/phpmyadmin`) atau CLI MySQL:
+   ```sql
+   CREATE DATABASE store_db;
+   ```
+
+### 2. Backend Setup
+1. Masuk ke direktori backend:
+   ```bash
+   cd backend
+   ```
+2. Salin template environment variables:
+   ```bash
+   cp .env.example .env
+   ```
+3. Sesuaikan konfigurasi database Anda di dalam file `.env` (misal user, password, port, atau socket path MySQL XAMPP jika di macOS).
+4. Install dependensi:
+   ```bash
+   npm install
+   ```
+5. Jalankan migrasi tabel database:
+   ```bash
+   node migrate.js
+   ```
+6. Jalankan seeder untuk mengisi data dummy awal:
+   ```bash
+   node seed.js
+   ```
+7. Jalankan server backend (aktif di port `4000`):
+   ```bash
+   node app.js
+   ```
+
+### 3. Frontend Setup
+1. Masuk ke direktori frontend:
+   ```bash
+   cd frontend
+   ```
+2. Salin template environment variables:
+   ```bash
+   cp .env.example .env.local
+   ```
+3. Buka file `.env.local` dan pastikan `NEXT_PUBLIC_API_URL` mengarah ke URL backend Anda (default: `http://localhost:4000`).
+4. Install dependensi:
+   ```bash
+   npm install
+   ```
+5. Jalankan development server (aktif di port `3000`):
+   ```bash
+   npm run dev
+   ```
+
+Setelah semua server berjalan, buka browser di alamat `http://localhost:3000`.

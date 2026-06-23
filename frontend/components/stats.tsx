@@ -9,6 +9,7 @@ import {
 	CardTitle,
 } from "@/components/ui/card";
 import { Delta, DeltaIcon, DeltaValue } from "@/components/delta";
+import { API_URL } from "@/lib/utils";
 
 type Stat = {
 	label: string;
@@ -23,7 +24,7 @@ export function DashboardStats() {
 	useEffect(() => {
 		async function fetchStats() {
 			try {
-				const res = await fetch("http://localhost:4000/api/dashboard");
+				const res = await fetch(`${API_URL}/api/dashboard`);
 				const data = await res.json();
 				if (data.stats) {
 					setStats([

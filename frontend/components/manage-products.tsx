@@ -9,6 +9,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { Plus, Trash2, PackageSearch, Pencil, Package, DollarSign, Tag } from "lucide-react";
+import { API_URL } from "@/lib/utils";
 
 type Category = {
   id: number;
@@ -45,8 +46,8 @@ export function ManageProducts() {
   const fetchData = async () => {
     try {
       const [prodRes, catRes] = await Promise.all([
-        fetch("http://localhost:4000/api/products"),
-        fetch("http://localhost:4000/api/categories")
+        fetch(`${API_URL}/api/products`),
+        fetch(`${API_URL}/api/categories`)
       ]);
       const prodData = await prodRes.json();
       const catData = await catRes.json();
@@ -71,7 +72,7 @@ export function ManageProducts() {
     const price = formData.get("price");
 
     try {
-      const res = await fetch("http://localhost:4000/api/products", {
+      const res = await fetch(`${API_URL}/api/products`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ 
@@ -107,7 +108,7 @@ export function ManageProducts() {
     if (!editingProduct) return;
 
     try {
-      const res = await fetch(`http://localhost:4000/api/products/${editingProduct.id}`, {
+      const res = await fetch(`${API_URL}/api/products/${editingProduct.id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ 
@@ -132,7 +133,7 @@ export function ManageProducts() {
   const handleDelete = async (id: number) => {
     if (!confirm("Are you sure you want to delete this product? All related stocks and purchases might be affected.")) return;
     try {
-      const res = await fetch(`http://localhost:4000/api/products/${id}`, { method: "DELETE" });
+      const res = await fetch(`${API_URL}/api/products/${id}`, { method: "DELETE" });
       if (res.ok) {
         toast.success("Product deleted successfully!");
         fetchData();

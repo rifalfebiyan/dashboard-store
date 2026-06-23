@@ -8,6 +8,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { Plus, Trash2, FolderOpen, Layers } from "lucide-react";
+import { API_URL } from "@/lib/utils";
 
 type Category = {
   id: number;
@@ -27,7 +28,7 @@ export function ManageCategories() {
 
   const fetchCategories = async () => {
     try {
-      const res = await fetch("http://localhost:4000/api/categories");
+      const res = await fetch(`${API_URL}/api/categories`);
       const data = await res.json();
       setCategories(data.categories || []);
     } catch (error) {
@@ -49,7 +50,7 @@ export function ManageCategories() {
     const description = formData.get("description");
 
     try {
-      const res = await fetch("http://localhost:4000/api/categories", {
+      const res = await fetch(`${API_URL}/api/categories`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, description }),
@@ -70,7 +71,7 @@ export function ManageCategories() {
   const handleDelete = async (id: number) => {
     if (!confirm("Delete this category? Products under it will become uncategorized.")) return;
     try {
-      const res = await fetch(`http://localhost:4000/api/categories/${id}`, { method: "DELETE" });
+      const res = await fetch(`${API_URL}/api/categories/${id}`, { method: "DELETE" });
       if (res.ok) {
         toast.success("Category deleted!");
         fetchCategories();
